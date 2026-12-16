@@ -41,6 +41,8 @@ services:
 
   api:
     <<: *api
+    # Local-only proxy and interactive docs. The standalone image requires TLS and a gateway key.
+    command: ["uvicorn", "mycoradar.main:app", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
     ports:
       - "127.0.0.1:${API_PORT:-18000}:8000"
     depends_on:

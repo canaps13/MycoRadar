@@ -67,8 +67,9 @@ dans `.env` ne change pas le mot de passe d'une base déjà initialisée : conse
 la configuration compatible ou réaliser une rotation explicite adaptée.
 
 Pour reconstruire le code après modification : relancer `up --build --wait`.
-Les images API/web servent le développement local, sans configuration de
-production ni promesse de déploiement. Le build web est réalisé dans l'image ;
+Compose lance explicitement le mode local de l'API. Hors Compose, le CMD de
+l'image API exige le [profil hébergé](docs/DEPLOYMENT_DECISION.md).
+Le build web est réalisé dans l'image ;
 l'aperçu Vite dans le conteneur utilise
 un proxy interne vers `api:8000`, sans transmettre les identifiants PostgreSQL
 au navigateur.
