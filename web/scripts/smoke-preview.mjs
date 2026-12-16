@@ -25,6 +25,17 @@ async function verify() {
     assert.ok((await response.arrayBuffer()).byteLength > 0);
   }
   const api = await get("/api/health");
+  if (process.env.MYCORADAR_EXPECT_API === "1") {
+    assert.equal(api.status, 200);
+    assert.deepEqual(await api.json(), {
+      status: "ok",
+      service: "mycoradar-api",
+    });
+    const regions = await get("/api/v1/regions?limit=1");
+    assert.equal(regions.status, 200);
+    assert.equal((await regions.json()).items.length, 1);
+    return;
+  }
   assert.equal(api.status, 503);
   const state = await api.json();
   assert.equal(state.reason, "backend_not_deployed");
